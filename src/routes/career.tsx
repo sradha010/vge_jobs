@@ -51,7 +51,8 @@ const schema = z.object({
 type FieldErrors = Partial<Record<keyof z.infer<typeof schema> | 'resume', string>>;
 
 function Career() {
-  // Dedicated slug route handles rendering the apply page at `/career/:slug`.
+  // If a nested slug route is active (e.g. /career/:slug), render the child route.
+ 
 
   return (
     <Layout>
@@ -177,11 +178,11 @@ function Career() {
                       </div>
                     </div>
 
-                    <Link
-                      to="/career/$slug"
-                      params={{ slug: job.slug }}
-                      className="w-11 h-11 rounded-full glass flex items-center justify-center group-hover:bg-primary/15 group-hover:border-primary/40 group-hover:scale-110 transition-all duration-300"
-                    >
+                   <Link
+  to="/requirements"
+  search={{ job: job.slug }}
+  className="w-11 h-11 rounded-full glass flex items-center justify-center group-hover:bg-primary/15 group-hover:border-primary/40 group-hover:scale-110 transition-all duration-300"
+>
                       <ArrowUpRight size={16} className="group-hover:text-primary transition-colors duration-300" />
                     </Link>
                   </div>

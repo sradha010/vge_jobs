@@ -211,7 +211,7 @@ function WorkCard({
       <img
         src={work.img}
         alt={work.t}
-        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105"
         loading="lazy"
       />
 
@@ -236,7 +236,7 @@ function WorkCard({
       {/* Bottom content */}
       <div className="absolute inset-x-0 bottom-0 p-5">
         {/* Tags — hidden by default, revealed on hover */}
-        <div className="flex gap-1.5 flex-wrap mb-3 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300 delay-[50ms]">
+        <div className="flex gap-1.5 flex-wrap mb-3 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300 [transition-delay:50ms]">
           {work.tags.slice(0, 2).map((tag) => (
             <span key={tag} className="px-2 py-0.5 rounded-full text-[10px] bg-white/8 border border-white/10 text-muted-foreground">
               {tag}

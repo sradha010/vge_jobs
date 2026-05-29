@@ -102,10 +102,7 @@ function Hero() {
         </div>
       </FloatingCard>
 
-      <FloatingCard className="hidden md:block bottom-[28%] left-[6%]" delay={0.8}>
-        <p className="text-xs text-muted-foreground mb-1">Conversion lift</p>
-        <p className="text-2xl font-display font-semibold text-gradient-primary">+247%</p>
-      </FloatingCard>
+    
 
       {/* content */}
       <div className="relative z-10 mx-auto max-w-7xl px-6 w-full">
