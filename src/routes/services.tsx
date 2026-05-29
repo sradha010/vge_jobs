@@ -66,9 +66,12 @@ function Services() {
                   </div>
                   <h3 className="text-2xl md:text-3xl font-display font-medium mb-4">{s.t}</h3>
                   <p className="text-muted-foreground leading-relaxed">{s.d}</p>
-                  <div className="mt-6 inline-flex items-center gap-2 text-sm text-primary opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all">
+                  <Link
+                    to="/contact"
+                    className="mt-6 inline-flex items-center gap-2 text-sm text-primary opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all"
+                  >
                     Learn more <ArrowUpRight size={14} />
-                  </div>
+                  </Link>
                 </div>
               </motion.article>
             );
