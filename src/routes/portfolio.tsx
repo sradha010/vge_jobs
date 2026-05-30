@@ -139,42 +139,42 @@ function FeaturedCard({
         <img src={work.img} alt={work.t} className="w-full h-[115%] object-cover" />
       </motion.div>
 
-      {/* Gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-r from-background via-background/60 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
+      {/* Dark gradient overlays — left & bottom — so image shows, text stays readable */}
+      <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-black/5" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
 
       {/* Content */}
       <div className="absolute inset-0 flex flex-col justify-end p-8 md:p-12">
         <div className="max-w-lg">
           <div className="flex items-center gap-3 mb-4">
-            <span className="px-3 py-1 rounded-full text-[10px] uppercase tracking-[0.25em] font-medium border border-primary/40 text-primary bg-primary/10">
+            <span className="px-3 py-1 rounded-full text-[10px] uppercase tracking-[0.25em] font-medium border border-[hsl(196_82%_43%)] text-[hsl(196_82%_75%)] bg-[hsl(196_82%_43%/0.25)]">
               Featured
             </span>
-            <span className="text-xs text-muted-foreground tracking-widest uppercase">{work.cat}</span>
-            <span className="text-xs text-muted-foreground">·</span>
-            <span className="text-xs text-muted-foreground">{work.year}</span>
+            <span className="text-xs text-white/55 tracking-widest uppercase">{work.cat}</span>
+            <span className="text-xs text-white/40">·</span>
+            <span className="text-xs text-white/55">{work.year}</span>
           </div>
 
-          <h3 className="text-4xl md:text-5xl font-display font-semibold tracking-tight mb-3 group-hover:text-gradient-primary transition-all duration-500">
+          <h3 className="text-4xl md:text-5xl font-display font-semibold tracking-tight mb-3 text-white group-hover:text-[hsl(196_82%_75%)] transition-colors duration-500">
             {work.t}
           </h3>
-          <p className="text-muted-foreground leading-relaxed text-sm md:text-base max-w-md mb-6">
+          <p className="text-white/70 leading-relaxed text-sm md:text-base max-w-md mb-6">
             {work.desc}
           </p>
 
           <div className="flex items-center gap-4">
             <div className="flex gap-2 flex-wrap">
               {work.tags.map((tag) => (
-                <span key={tag} className="px-3 py-1 rounded-full text-xs glass text-muted-foreground">
+                <span key={tag} className="px-3 py-1 rounded-full text-xs bg-white/10 border border-white/20 text-white/80 backdrop-blur-sm">
                   {tag}
                 </span>
               ))}
             </div>
             <button
-              className="ml-auto shrink-0 w-12 h-12 rounded-full glass flex items-center justify-center group-hover:bg-primary/20 group-hover:border-primary/40 transition-all duration-300"
+              className="ml-auto shrink-0 w-12 h-12 rounded-full bg-white/10 border border-white/25 backdrop-blur-sm flex items-center justify-center group-hover:bg-[hsl(196_82%_43%/0.5)] group-hover:border-[hsl(196_82%_43%)] transition-all duration-300"
               aria-label={`View ${work.t}`}
             >
-              <ArrowUpRight size={18} className="group-hover:text-primary transition-colors" />
+              <ArrowUpRight size={18} className="text-white" />
             </button>
           </div>
         </div>
@@ -215,30 +215,30 @@ function WorkCard({
         loading="lazy"
       />
 
-      {/* Base overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent opacity-70" />
+      {/* Base dark overlay — always present, lets image show */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
 
-      {/* Hover overlay — slides up */}
-      <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/60 to-background/10 opacity-0 group-hover:opacity-100 transition-opacity duration-400" />
+      {/* Hover overlay — deepens on hover for better text legibility */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-400" />
 
-      {/* Category pill — top */}
+      {/* Category pill — top left */}
       <div className="absolute top-4 left-4">
-        <span className="px-3 py-1 rounded-full text-[10px] uppercase tracking-[0.25em] font-medium glass text-primary border-primary/20">
+        <span className="px-3 py-1 rounded-full text-[10px] uppercase tracking-[0.25em] font-medium bg-white/15 border border-white/25 text-white backdrop-blur-sm">
           {work.cat}
         </span>
       </div>
 
-      {/* Arrow — top right, appears on hover */}
-      <div className="absolute top-4 right-4 w-9 h-9 rounded-full glass flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300">
-        <ArrowUpRight size={15} className="text-primary" />
+      {/* Arrow button — top right, slides in on hover */}
+      <div className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/15 border border-white/25 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300">
+        <ArrowUpRight size={15} className="text-white" />
       </div>
 
       {/* Bottom content */}
       <div className="absolute inset-x-0 bottom-0 p-5">
-        {/* Tags — hidden by default, revealed on hover */}
+        {/* Tags — revealed on hover */}
         <div className="flex gap-1.5 flex-wrap mb-3 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300 [transition-delay:50ms]">
           {work.tags.slice(0, 2).map((tag) => (
-            <span key={tag} className="px-2 py-0.5 rounded-full text-[10px] bg-white/8 border border-white/10 text-muted-foreground">
+            <span key={tag} className="px-2 py-0.5 rounded-full text-[10px] bg-white/15 border border-white/25 text-white/85">
               {tag}
             </span>
           ))}
@@ -246,8 +246,8 @@ function WorkCard({
 
         <div className="flex items-end justify-between gap-2">
           <div>
-            <p className="text-lg font-display font-semibold leading-tight">{work.t}</p>
-            <p className="text-xs text-muted-foreground mt-0.5">{work.year}</p>
+            <p className="text-lg font-display font-semibold leading-tight text-white">{work.t}</p>
+            <p className="text-xs text-white/55 mt-0.5">{work.year}</p>
           </div>
         </div>
       </div>
@@ -278,7 +278,7 @@ function WorkModal({
       exit={{ opacity: 0 }}
       transition={{ duration: 0.25 }}
       onClick={onClose}
-      className="fixed inset-0 z-[100] bg-background/80 backdrop-blur-2xl flex items-center justify-center p-4 md:p-8"
+      className="fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-xl flex items-center justify-center p-4 md:p-8"
       role="dialog"
       aria-modal="true"
       aria-label={`${work.t} case study`}
@@ -362,10 +362,13 @@ function Portfolio() {
   return (
     <Layout>
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
-      <section className="relative pt-32 pb-16 overflow-hidden">
-        {/* Mesh bg */}
-        <div className="absolute inset-0 mesh-bg opacity-40 pointer-events-none" />
-        <div className="absolute inset-0 grid-bg pointer-events-none" />
+      <section
+        className="relative pt-36 pb-16 overflow-hidden"
+        style={{ background: "linear-gradient(to bottom, oklch(0.91 0.09 222), white 65%)" }}
+      >
+        {/* Brand accent line */}
+        <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-[hsl(196_82%_43%)] to-transparent opacity-70" />
+        <div className="absolute inset-0 dot-grid-bg opacity-25 pointer-events-none" />
 
         <div className="mx-auto max-w-7xl px-6 relative">
           <motion.div
@@ -373,14 +376,15 @@ function Portfolio() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           >
-            <p className="text-xs uppercase tracking-[0.35em] text-primary mb-4 font-medium">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[hsl(196_82%_43%/0.1)] border border-[hsl(196_82%_43%/0.25)] text-xs font-medium uppercase tracking-[0.25em] text-[hsl(196_82%_32%)] mb-7">
+              <span className="w-1.5 h-1.5 rounded-full bg-[hsl(196_82%_43%)]" />
               Selected Work
-            </p>
-            <h1 className="text-5xl md:text-7xl font-display font-semibold tracking-tight leading-[0.95] mb-6">
+            </div>
+            <h1 className="text-5xl md:text-7xl font-display font-bold tracking-tight leading-[0.95] mb-6 text-slate-900">
               Craft over{" "}
               <span className="text-gradient-primary">convention.</span>
             </h1>
-            <p className="text-muted-foreground text-lg max-w-md leading-relaxed">
+            <p className="text-slate-600 text-lg max-w-md leading-relaxed">
               A curated body of work spanning digital products, identity, photography and film.
             </p>
           </motion.div>
@@ -396,15 +400,15 @@ function Portfolio() {
               onClick={() => setCat(c)}
               className={`relative px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 flex items-center gap-2 ${
                 cat === c
-                  ? "bg-[image:var(--gradient-primary)] text-[oklch(0.08_0.015_270)] glow-cyan"
-                  : "glass text-muted-foreground hover:text-foreground hover:border-white/20"
+                  ? "bg-[image:var(--gradient-primary)] text-white shadow-md"
+                  : "glass text-muted-foreground hover:text-foreground hover:border-slate-300"
               }`}
               aria-pressed={cat === c}
             >
               {c}
               <span
                 className={`text-[10px] px-1.5 py-0.5 rounded-full font-semibold transition-colors ${
-                  cat === c ? "bg-black/20 text-inherit" : "bg-white/8 text-muted-foreground"
+                  cat === c ? "bg-white/25 text-white" : "bg-slate-100 text-muted-foreground"
                 }`}
               >
                 {counts[c]}
@@ -471,7 +475,7 @@ function Portfolio() {
       </AnimatePresence>
 
       {/* ── Client logos — contextually appropriate here ──────────────────── */}
-      <div className="border-t border-white/5">
+      <div className="border-t border-slate-200">
         <ClientLogos />
       </div>
     </Layout>
